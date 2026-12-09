@@ -1,0 +1,17 @@
+{
+  "name": "IRON LOG · 训练记录",
+  "short_name": "IRON LOG",
+  "description": "记录当天练的器械、组数与重量，下次自动带出上次的重量。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0C0A",
+  "theme_color": "#0A0C0A",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
