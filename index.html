@@ -1126,6 +1126,16 @@ const ART = {
     body: `<circle cx="29" cy="59" r="4.2"/><path d="M33 56l22-14"/><path d="M55 42l10-2 3 16"/>
            <path d="M40 50l-3-9 4-12"/>`
   },
+  /* 史密斯上斜卧推：两根竖直导轨 + 上斜凳，杠铃卡在导轨之间 */
+  smithIncline: {
+    eq: `<path d="M28 14v64M72 14v64M28 14h44"/>
+         <path d="M32 36 58 62"/><path d="M52 62h14"/><path d="M60 62v16"/><path d="M24 80h48"/>
+         <path d="M18 26h64"/>
+         <rect x="16.5" y="20.5" width="4.5" height="11" rx="1.2"/>
+         <rect x="79" y="20.5" width="4.5" height="11" rx="1.2"/>`,
+    body: `<circle cx="28" cy="39" r="4.4"/><path d="M32 42l24 18"/><path d="M56 60l11 2 2 16"/>
+           <path d="M40 48l-3-9 4-11"/>`
+  },
   inclineDb: {
     eq: `<path d="M32 36 58 62"/><path d="M52 62h14"/><path d="M60 62v18"/><path d="M24 80h48"/>
          <path d="M37 26h12"/>
@@ -1278,9 +1288,12 @@ const ART = {
          <circle cx="73" cy="51" r="3"/>`,
     body: `<circle cx="39" cy="24" r="4.2"/><path d="M39 29v25"/><path d="M39 54h19"/><path d="M58 54l14 0"/>`
   },
+  /* 俯卧腿弯举：人趴在垫上、大腿贴垫、小腿从膝处竖着向上弯，脚踝抵住滚轴。
+     旧图画成一条几乎水平的小折线，和坐姿腿屈伸太像，被误认成伸腿 */
   legCurl: {
-    eq: `<path d="M22 60h46M62 60v21M40 81h26"/><path d="M62 56v-6"/><circle cx="75" cy="51" r="3"/>`,
-    body: `<circle cx="27" cy="54" r="4.2"/><path d="M32 56h30"/><path d="M62 56l9-9 7 6"/>`
+    eq: `<path d="M14 62h58"/><path d="M24 62v18M62 62v12"/><path d="M14 80h54"/>
+         <circle cx="72" cy="38" r="3.2"/><path d="M76 38h6"/>`,
+    body: `<circle cx="18" cy="56" r="4.2"/><path d="M22 58h32"/><path d="M54 58h12"/><path d="M66 58l4-20"/>`
   },
   seatedLegCurl: {
     eq: `<path d="M38 62h22M60 62v20M46 82h28"/><path d="M38 62V34"/>`,
@@ -1648,7 +1661,7 @@ function fitArt(root) {
 </script>
 <script>
 /* ==========================================================================
-   IRON LOG — 动作库（123 个）
+   IRON LOG — 动作库（124 个）
    group: 主要肌群；second: 协同肌群；art: 对应配图 key
    step: 重量步长；bar: 杠铃杆重；bodyweight: 自重；cardio: 有氧 + met
    ========================================================================== */
@@ -1666,7 +1679,7 @@ const MUSCLE_META = {
 };
 
 const EXERCISES = [
-  /* ---------------------------- 胸 13 ---------------------------- */
+  /* ---------------------------- 胸 18 ---------------------------- */
   { id: 'bench-press', name: '杠铃卧推', en: 'Bench Press', equip: '杠铃 + 卧推架', group: '胸', second: ['三头', '肩'], art: 'benchPress', step: 2.5, bar: 20, tip: '肩胛后收下沉，杠铃触胸后垂直推起' },
   { id: 'incline-bench', name: '上斜杠铃卧推', en: 'Incline Bench', equip: '杠铃 + 上斜凳', group: '胸', second: ['肩'], art: 'inclinePress', step: 2.5, bar: 20, tip: '凳面 30°，练上胸，别架太高' },
   { id: 'decline-bench', name: '下斜杠铃卧推', en: 'Decline Bench', equip: '杠铃 + 下斜凳', group: '胸', second: ['三头'], art: 'declineBench', step: 2.5, bar: 20, tip: '练下胸与胸廓外缘，行程较短' },
@@ -1681,6 +1694,7 @@ const EXERCISES = [
   { id: 'landmine-press', name: '地雷管推举', en: 'Landmine Press', equip: '地雷管 + 杠铃', group: '胸', second: ['肩', '核心'], art: 'landminePress', step: 2.5, bar: 20, tip: '单侧斜上推，肩关节更友好' },
   { id: 'assist-dip', name: '辅助板下压', en: 'Assisted Dip', equip: '辅助下压机（跪板）', group: '胸', second: ['三头'], art: 'assistDip', step: 2.5, tip: '跪在辅助板上减重，身体前倾练下胸' },
   { id: 'smith-bench', name: '史密斯卧推', en: 'Smith Machine Bench Press', equip: '史密斯机 + 卧推凳', group: '胸', second: ['三头', '肩'], art: 'benchPress', step: 2.5, tip: '轨迹固定，行程可控，适合大重量收尾组' },
+  { id: 'smith-incline', name: '史密斯上斜卧推', en: 'Smith Machine Incline Press', equip: '史密斯机 + 上斜凳', group: '胸', second: ['肩', '三头'], art: 'smithIncline', step: 2.5, tip: '凳面 30°，导轨替你把轨迹锁死，专注上胸发力' },
   { id: 'decline-db-press', name: '下斜哑铃卧推', en: 'Dumbbell Decline Bench Press', equip: '哑铃 + 下斜凳', group: '胸', second: ['三头'], art: 'declineBench', step: 2, tip: '凳面 -15°，行程短，专攻下胸' },
   { id: 'cable-high-fly', name: '绳索高位夹胸', en: 'Cable Upper Chest Crossover', equip: '龙门架（高位）', group: '胸', second: ['肩'], art: 'cableFly', step: 2.5, tip: '滑轮调高，由上往下斜着夹，收在腹前' },
   { id: 'wide-pushup', name: '宽距俯卧撑', en: 'Wide Hand Push Up', equip: '徒手 / 瑜伽垫', group: '胸', second: ['三头'], art: 'pushUp', step: 0, bodyweight: true, tip: '手比肩宽一掌，胸口先下，别塌腰' },
