@@ -4,7 +4,7 @@
    - 静态资源：缓存优先，后台顺手更新
    - 缓存键去掉查询串（index.html 里用 ?v=N 破缓存，两者不能打架） */
 
-const CACHE = 'ironlog-site-v9';
+const CACHE = 'ironlog-site-v10';
 const SHELL = [
   './index.html',
   './manifest.webmanifest',

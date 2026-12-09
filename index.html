@@ -1383,6 +1383,13 @@ const ART = {
   },
 
   /* ============================ 手臂 ============================ */
+  /* 哑铃俯身臂屈伸：俯身、上臂贴紧体侧固定、只把小臂向后伸直。
+     以前这个动作用的是 kickback（绳索臀部后踢）那张图，练三头配了张练臀的画，张冠李戴 */
+  dbKickback: {
+    eq: `<path d="M22 82h54"/><path d="M68 48h11"/><path d="M68 44v8M79 44v8"/>`,
+    body: `<circle cx="22" cy="46" r="4.2"/><path d="M26 48l34 15"/><path d="M60 63v19"/>
+           <path d="M42 54l17 6"/><path d="M59 60l13-10"/>`
+  },
   tricepPushdown: {
     eq: `<path d="M78 14v70"/><path d="M44 14h34"/><circle cx="78" cy="18" r="3"/>
          <path d="M78 22L72 48" stroke-dasharray="3 3"/><path d="M54 50h18"/>`,
@@ -1641,7 +1648,7 @@ function fitArt(root) {
 </script>
 <script>
 /* ==========================================================================
-   IRON LOG — 动作库（103 个）
+   IRON LOG — 动作库（123 个）
    group: 主要肌群；second: 协同肌群；art: 对应配图 key
    step: 重量步长；bar: 杠铃杆重；bodyweight: 自重；cardio: 有氧 + met
    ========================================================================== */
@@ -1673,8 +1680,12 @@ const EXERCISES = [
   { id: 'dip', name: '双杠臂屈伸', en: 'Dips', equip: '双杠', group: '胸', second: ['三头'], art: 'dip', step: 0, bodyweight: true, tip: '身体前倾练胸，直上直下练三头' },
   { id: 'landmine-press', name: '地雷管推举', en: 'Landmine Press', equip: '地雷管 + 杠铃', group: '胸', second: ['肩', '核心'], art: 'landminePress', step: 2.5, bar: 20, tip: '单侧斜上推，肩关节更友好' },
   { id: 'assist-dip', name: '辅助板下压', en: 'Assisted Dip', equip: '辅助下压机（跪板）', group: '胸', second: ['三头'], art: 'assistDip', step: 2.5, tip: '跪在辅助板上减重，身体前倾练下胸' },
+  { id: 'smith-bench', name: '史密斯卧推', en: 'Smith Machine Bench Press', equip: '史密斯机 + 卧推凳', group: '胸', second: ['三头', '肩'], art: 'benchPress', step: 2.5, tip: '轨迹固定，行程可控，适合大重量收尾组' },
+  { id: 'decline-db-press', name: '下斜哑铃卧推', en: 'Dumbbell Decline Bench Press', equip: '哑铃 + 下斜凳', group: '胸', second: ['三头'], art: 'declineBench', step: 2, tip: '凳面 -15°，行程短，专攻下胸' },
+  { id: 'cable-high-fly', name: '绳索高位夹胸', en: 'Cable Upper Chest Crossover', equip: '龙门架（高位）', group: '胸', second: ['肩'], art: 'cableFly', step: 2.5, tip: '滑轮调高，由上往下斜着夹，收在腹前' },
+  { id: 'wide-pushup', name: '宽距俯卧撑', en: 'Wide Hand Push Up', equip: '徒手 / 瑜伽垫', group: '胸', second: ['三头'], art: 'pushUp', step: 0, bodyweight: true, tip: '手比肩宽一掌，胸口先下，别塌腰' },
 
-  /* ---------------------------- 背 15 ---------------------------- */
+  /* ---------------------------- 背 18 ---------------------------- */
   { id: 'lat-pulldown', name: '高位下拉', en: 'Lat Pulldown', equip: '高位下拉机', group: '背', second: ['二头'], art: 'latPulldown', step: 2.5, tip: '先沉肩再拉，把手拉向锁骨' },
   { id: 'close-pulldown', name: '窄距高位下拉', en: 'Close Grip Pulldown', equip: '高位下拉机 + 窄把', group: '背', second: ['二头'], art: 'latPulldown', step: 2.5, tip: '握距与肩同宽，拉到胸口下沿' },
   { id: 'seated-row', name: '坐姿划船', en: 'Seated Cable Row', equip: '坐姿划船机', group: '背', second: ['二头'], art: 'seatedRow', step: 2.5, tip: '躯干不要后仰，肘部贴身后拉' },
@@ -1690,8 +1701,11 @@ const EXERCISES = [
   { id: 'shrug', name: '杠铃耸肩', en: 'Barbell Shrug', equip: '杠铃', group: '背', second: [], art: 'shrug', step: 5, bar: 20, tip: '只做肩胛上提，不要转肩' },
   { id: 'db-shrug', name: '哑铃耸肩', en: 'DB Shrug', equip: '哑铃', group: '背', second: [], art: 'shrug', step: 2, tip: '哑铃垂在体侧，顶端停一秒' },
   { id: 'back-extension', name: '山羊挺身', en: 'Back Extension', equip: '挺身凳', group: '背', second: ['核心'], art: 'backExtension', step: 2.5, tip: '靠臀与竖脊肌抬起，别甩腰' },
+  { id: 'reverse-pulldown', name: '反握高位下拉', en: 'Reverse Grip Lat Pulldown', equip: '高位下拉机 + 反握把', group: '背', second: ['二头'], art: 'latPulldown', step: 2.5, tip: '掌心朝自己，拉向下胸，背阔肌下沿更吃力' },
+  { id: 'sumo-deadlift', name: '相扑硬拉', en: 'Barbell Sumo Deadlift', equip: '杠铃', group: '背', second: ['腿', '核心'], art: 'deadlift', step: 5, bar: 20, tip: '宽站距、脚尖外展，起始贴小腿，膝髋同步起' },
+  { id: 'rack-pull', name: '架上硬拉', en: 'Barbell Rack Pull', equip: '杠铃 + 保护杠', group: '背', second: ['腿', '核心'], art: 'deadlift', step: 5, bar: 20, tip: '保护杠设在膝上 5–10 cm，只练锁定段' },
 
-  /* ---------------------------- 腿 20 ---------------------------- */
+  /* ---------------------------- 腿 25 ---------------------------- */
   { id: 'squat', name: '杠铃深蹲', en: 'Back Squat', equip: '深蹲架', group: '腿', second: ['核心'], art: 'squat', step: 5, bar: 20, tip: '髋后坐，膝盖朝脚尖方向' },
   { id: 'front-squat', name: '杠铃前蹲', en: 'Front Squat', equip: '深蹲架', group: '腿', second: ['核心'], art: 'frontSquat', step: 5, bar: 20, tip: '杠铃架在前肩，躯干更直立' },
   { id: 'smith-squat', name: '史密斯深蹲', en: 'Smith Squat', equip: '史密斯机', group: '腿', second: [], art: 'squat', step: 5, tip: '双脚略前放，轨迹固定更安全' },
@@ -1709,11 +1723,16 @@ const EXERCISES = [
   { id: 'abductor', name: '髋外展', en: 'Hip Abduction', equip: '髋外展机', group: '腿', second: [], art: 'abductor', step: 2.5, tip: '慢开慢合，别靠惯性' },
   { id: 'adductor', name: '髋内收', en: 'Hip Adduction', equip: '髋内收机', group: '腿', second: [], art: 'adductor', step: 2.5, tip: '练大腿内侧，行程到底' },
   { id: 'hip-thrust', name: '杠铃臀推', en: 'Hip Thrust', equip: '杠铃 + 长凳', group: '腿', second: ['核心'], art: 'hipThrust', step: 5, bar: 20, tip: '下巴微收，顶端夹臀停一秒' },
-  { id: 'kickback', name: '绳索后踢腿', en: 'Cable Kickback', equip: '龙门架 + 脚踝带', group: '腿', second: [], art: 'kickback', step: 2.5, tip: '支撑腿微屈，靠臀发力后踢' },
+  { id: 'kickback', name: '绳索臀部后踢', en: 'Cable Glute Kickback', equip: '龙门架 + 脚踝带', group: '腿', second: [], art: 'kickback', step: 2.5, tip: '支撑腿微屈，靠臀发力后踢' },
   { id: 'step-up', name: '登阶', en: 'Step Up', equip: '跳箱 / 哑铃', group: '腿', second: ['核心'], art: 'stepUp', step: 2, tip: '全脚掌上箱，别用后腿蹬地' },
   { id: 'air-squat', name: '徒手深蹲', en: 'Air Squat', equip: '徒手', group: '腿', second: [], art: 'squat', step: 0, bodyweight: true, tip: '热身或高次数泵感，动作要标准' },
+  { id: 'goblet-squat', name: '高脚杯深蹲', en: 'Dumbbell Goblet Squat', equip: '哑铃 / 壶铃', group: '腿', second: ['核心'], art: 'squat', step: 2, tip: '重物抱在胸前，肘从膝内侧过，蹲到最低' },
+  { id: 'walking-lunge', name: '行走箭步蹲', en: 'Walking Lunge', equip: '哑铃 / 徒手', group: '腿', second: ['核心'], art: 'lunge', step: 2, tip: '向前迈步后直接换腿，躯干别左右晃' },
+  { id: 'good-morning', name: '早安式', en: 'Barbell Good Morning', equip: '杠铃', group: '腿', second: ['背'], art: 'deadlift', step: 2.5, bar: 20, tip: '杠铃架上斜方，屈髋前倾，后侧拉紧再起' },
+  { id: 'donkey-calf', name: '驴式提踵', en: 'Donkey Calf Raise', equip: '提踵机（俯身）', group: '腿', second: [], art: 'calfRaise', step: 5, tip: '髋部抵垫、躯干前倾，拉到最深再顶起' },
+  { id: 'single-leg-press', name: '单腿腿举', en: 'Single Leg Press', equip: '倒蹬机', group: '腿', second: [], art: 'legPress', step: 2.5, tip: '单脚放踏板中间，别让髋部翘离靠垫' },
 
-  /* ---------------------------- 肩 12 ---------------------------- */
+  /* ---------------------------- 肩 14 ---------------------------- */
   { id: 'shoulder-press', name: '坐姿哑铃推肩', en: 'Seated DB Press', equip: '哑铃 + 靠背凳', group: '肩', second: ['三头'], art: 'shoulderPress', step: 2, tip: '手肘略前，不要完全锁死' },
   { id: 'barbell-ohp', name: '站姿杠铃推举', en: 'Overhead Press', equip: '杠铃', group: '肩', second: ['核心', '三头'], art: 'barbellOhp', step: 2.5, bar: 20, tip: '核心收紧，杠铃走直线过顶' },
   { id: 'machine-shoulder', name: '器械推肩', en: 'Machine Shoulder Press', equip: '推肩机', group: '肩', second: ['三头'], art: 'shoulderPress', step: 2.5, tip: '轨迹固定，适合力竭组' },
@@ -1726,14 +1745,16 @@ const EXERCISES = [
   { id: 'bent-fly', name: '俯身哑铃飞鸟', en: 'Bent Over Fly', equip: '哑铃', group: '肩', second: ['背'], art: 'reverseFly', step: 1, tip: '俯身 45°，肘微屈向两侧打开' },
   { id: 'upright-row', name: '直立划船', en: 'Upright Row', equip: '杠铃 / 曲杠', group: '肩', second: ['背'], art: 'uprightRow', step: 2.5, bar: 10, tip: '拉到胸线即可，别高过肩太多' },
   { id: 'prone-y', name: '俯卧 Y 字举', en: 'Prone Y Raise', equip: '斜凳 + 哑铃', group: '肩', second: ['背'], art: 'proneY', step: 1, tip: '拇指朝上，抬到与耳齐' },
+  { id: 'cable-front-raise', name: '绳索前平举', en: 'Cable Front Raise', equip: '龙门架（低位）', group: '肩', second: [], art: 'frontRaise', step: 1.5, tip: '低位滑轮从体前抬起，全程张力不断' },
+  { id: 'seated-rear-fly', name: '坐姿后束飞鸟', en: 'Cable Seated Rear Lateral Raise', equip: '龙门架 / 蝴蝶机', group: '肩', second: ['背'], art: 'reverseFly', step: 1, tip: '沉肩，小臂向两侧打开，别耸斜方肌' },
 
-  /* ---------------------------- 手臂 15 ---------------------------- */
+  /* ---------------------------- 手臂 20 ---------------------------- */
   { id: 'tricep-pushdown', name: '绳索下压', en: 'Triceps Pushdown', equip: '龙门架 + 绳索', group: '手臂', second: [], art: 'tricepPushdown', step: 2.5, tip: '大臂夹紧身体，只动小臂' },
   { id: 'overhead-ext', name: '绳索过顶臂屈伸', en: 'Overhead Extension', equip: '龙门架 + 绳索', group: '手臂', second: [], art: 'overheadExt', step: 2.5, tip: '练三头长头，肘尖朝前' },
   { id: 'db-overhead-ext', name: '哑铃颈后臂屈伸', en: 'DB Overhead Ext', equip: '哑铃', group: '手臂', second: [], art: 'overheadExt', step: 1, tip: '双手托住哑铃，肘部不外张' },
   { id: 'skull-crusher', name: '仰卧臂屈伸', en: 'Skull Crusher', equip: '曲杠 + 平板凳', group: '手臂', second: [], art: 'skullCrusher', step: 2.5, tip: '下放到额头上方，大臂固定' },
   { id: 'close-grip-bench', name: '窄距卧推', en: 'Close Grip Bench', equip: '杠铃 + 卧推架', group: '手臂', second: ['胸'], art: 'benchPress', step: 2.5, bar: 20, tip: '握距与肩同宽，肘部贴身' },
-  { id: 'db-kickback', name: '哑铃后撑', en: 'DB Kickback', equip: '哑铃', group: '手臂', second: [], art: 'kickback', step: 1, tip: '俯身固定大臂，小臂伸直到位' },
+  { id: 'db-kickback', name: '哑铃俯身臂屈伸', en: 'DB Kickback', equip: '哑铃', group: '手臂', second: [], art: 'dbKickback', step: 1, tip: '俯身，上臂贴紧体侧固定，只把小臂向后伸直到位' },
   { id: 'db-curl', name: '哑铃弯举', en: 'Dumbbell Curl', equip: '哑铃', group: '手臂', second: [], art: 'bicepCurl', step: 1, tip: '底部不完全伸直，顶端收缩' },
   { id: 'barbell-curl', name: '杠铃弯举', en: 'Barbell Curl', equip: '杠铃 / 曲杠', group: '手臂', second: [], art: 'barbellCurl', step: 2.5, bar: 10, tip: '肘部固定在体侧，别摆肘' },
   { id: 'hammer-curl', name: '锤式弯举', en: 'Hammer Curl', equip: '哑铃', group: '手臂', second: [], art: 'hammerCurl', step: 1, tip: '掌心相对，练肱肌与前臂' },
@@ -1743,6 +1764,11 @@ const EXERCISES = [
   { id: 'reverse-curl', name: '反握弯举', en: 'Reverse Curl', equip: '杠铃 / 曲杠', group: '手臂', second: [], art: 'barbellCurl', step: 2.5, bar: 10, tip: '掌心朝下，练前臂伸肌' },
   { id: 'wrist-curl', name: '腕弯举', en: 'Wrist Curl', equip: '哑铃 + 长凳', group: '手臂', second: [], art: 'wristCurl', step: 1, tip: '前臂搭膝，只动手腕' },
   { id: 'seated-dip', name: '坐姿下压', en: 'Seated Dip', equip: '坐姿下压机', group: '手臂', second: ['胸'], art: 'seatedDip', step: 2.5, tip: '固定轨迹压到底，肘部不外张' },
+  { id: 'ez-curl', name: '曲杠弯举', en: 'EZ Barbell Curl', equip: '曲杠', group: '手臂', second: [], art: 'barbellCurl', step: 2.5, bar: 10, tip: '曲杠更护手腕，肘部别前移' },
+  { id: 'incline-curl', name: '上斜哑铃弯举', en: 'Dumbbell Incline Biceps Curl', equip: '哑铃 + 上斜凳', group: '手臂', second: [], art: 'bicepCurl', step: 1, tip: '手臂垂在身后，起点就带拉伸感' },
+  { id: 'bench-dip', name: '凳上臂屈伸', en: 'Bench Dip', equip: '长凳 / 徒手', group: '手臂', second: ['胸'], art: 'dip', step: 0, bodyweight: true, tip: '手撑凳沿，肘向后弯，别耸肩借力' },
+  { id: 'reverse-pushdown', name: '反握下压', en: 'Cable Reverse Grip Pushdown', equip: '龙门架 + 直杆', group: '手臂', second: [], art: 'tricepPushdown', step: 2.5, tip: '掌心朝下握杆，三头内侧头更吃力' },
+  { id: 'diamond-pushup', name: '钻石俯卧撑', en: 'Diamond Push Up', equip: '徒手 / 瑜伽垫', group: '手臂', second: ['胸'], art: 'pushUp', step: 0, bodyweight: true, tip: '双手拇指食指相触成菱形，肘贴体侧' },
 
   /* ---------------------------- 核心 13 ---------------------------- */
   { id: 'crunch', name: '卷腹', en: 'Crunch', equip: '瑜伽垫', group: '核心', second: [], art: 'crunch', step: 0, bodyweight: true, tip: '腰椎贴地，靠腹肌卷起' },
@@ -1759,13 +1785,13 @@ const EXERCISES = [
   { id: 'bird-dog', name: '鸟狗式', en: 'Bird Dog', equip: '瑜伽垫', group: '核心', second: ['背'], art: 'birdDog', step: 0, bodyweight: true, tip: '对侧手脚伸直，骨盆不晃' },
   { id: 'machine-crunch', name: '器械坐姿卷腹', en: 'Machine Crunch', equip: '坐姿卷腹机', group: '核心', second: [], art: 'machineCrunch', step: 2.5, tip: '用腹肌把胸垫卷下去，别用手臂拉' },
 
-  /* ---------------------------- 有氧 15 ---------------------------- */
+  /* ---------------------------- 有氧 16 ---------------------------- */
   { id: 'treadmill-run', name: '跑步机跑步', en: 'Treadmill Run', equip: '跑步机', group: '有氧', second: ['腿'], art: 'treadmill', step: 0, cardio: true, met: 9.8, tip: '配速稳定，落地轻，别抓扶手' },
   { id: 'treadmill-walk', name: '跑步机快走', en: 'Treadmill Walk', equip: '跑步机', group: '有氧', second: ['腿'], art: 'walk', step: 0, cardio: true, met: 4.3, tip: '速度 5–6 km/h，摆臂自然' },
   { id: 'incline-walk', name: '慢走爬坡', en: 'Incline Walk', equip: '跑步机（坡度）', group: '有氧', second: ['腿'], art: 'inclineWalk', step: 0, cardio: true, met: 6.5, tip: '坡度 8–12%，不抓扶手，臀部发力' },
   { id: 'outdoor-run', name: '户外跑步', en: 'Outdoor Run', equip: '户外', group: '有氧', second: ['腿'], art: 'outdoorRun', step: 0, cardio: true, met: 9.8, tip: '前掌中掌落地，步频 170 以上' },
   { id: 'spin-bike', name: '动感单车', en: 'Spin Bike', equip: '动感单车', group: '有氧', second: ['腿'], art: 'bike', step: 0, cardio: true, met: 8.5, tip: '座高与髋齐，膝盖不超脚尖' },
-  { id: 'air-bike', name: '风阻单车', en: 'Air Bike', equip: '风阻单车', group: '有氧', second: ['腿', '手臂'], art: 'airBike', step: 0, cardio: true, met: 10, tip: '手脚同时发力，适合间歇冲刺' },
+  { id: 'air-bike', name: '风阻单车', en: 'Assault Bike', equip: '风阻单车', group: '有氧', second: ['腿', '手臂'], art: 'airBike', step: 0, cardio: true, met: 10, tip: '手脚同时发力，适合间歇冲刺' },
   { id: 'elliptical', name: '椭圆机', en: 'Elliptical', equip: '椭圆机', group: '有氧', second: ['腿'], art: 'elliptical', step: 0, cardio: true, met: 5.5, tip: '全脚掌贴踏板，膝不内扣' },
   { id: 'rower', name: '划船机', en: 'Rowing Machine', equip: '划船机', group: '有氧', second: ['背'], art: 'rower', step: 0, cardio: true, met: 7, tip: '腿—髋—臂的顺序发力' },
   { id: 'stair-climber', name: '爬楼机', en: 'Stair Climber', equip: '爬楼机', group: '有氧', second: ['腿'], art: 'stairClimber', step: 0, cardio: true, met: 8.8, tip: '整只脚踩上去，别只用脚尖' },
@@ -1774,7 +1800,8 @@ const EXERCISES = [
   { id: 'swim', name: '游泳', en: 'Swimming', equip: '泳池', group: '有氧', second: ['背', '肩'], art: 'swim', step: 0, cardio: true, met: 7, tip: '呼吸节奏稳定，先求动作舒展' },
   { id: 'sled-push', name: '推雪橇', en: 'Sled Push', equip: '雪橇车', group: '有氧', second: ['腿', '核心'], art: 'sledPush', step: 0, cardio: true, met: 9, tip: '身体前倾压低，小步快推' },
   { id: 'box-jump', name: '跳箱', en: 'Box Jump', equip: '跳箱', group: '有氧', second: ['腿'], art: 'boxJump', step: 0, cardio: true, met: 8, tip: '落地软，箱高以能稳定站住为准' },
-  { id: 'kettlebell-swing', name: '壶铃摆荡', en: 'Kettlebell Swing', equip: '壶铃', group: '有氧', second: ['背', '腿'], art: 'kettlebellSwing', step: 4, cardio: true, met: 9.8, tip: '髋部发力甩出，不是手臂抬' }
+  { id: 'kettlebell-swing', name: '壶铃摆荡', en: 'Kettlebell Swing', equip: '壶铃', group: '有氧', second: ['背', '腿'], art: 'kettlebellSwing', step: 4, cardio: true, met: 9.8, tip: '髋部发力甩出，不是手臂抬' },
+  { id: 'burpee', name: '波比跳', en: 'Burpee', equip: '徒手', group: '有氧', second: ['腿', '胸'], art: 'burpee', step: 0, cardio: true, met: 12, tip: '下蹲撑地—收腿—起跳，一口气连贯完成' }
 ];
 
 const EX_MAP = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
