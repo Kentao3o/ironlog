@@ -1205,6 +1205,13 @@ const ART = {
     body: `<circle cx="53" cy="39" r="4.2"/><path d="M55 44l-5 17"/><path d="M51 62l-17 2-6 4"/>
            <path d="M52 47l-9 3-8 5"/>`
   },
+  /* 单臂坐姿划船：侧视只看得见靠镜头那只手，所以用「一手收回腰侧、另一手垂在体侧」来和双臂版区分 */
+  oneArmSeatedRow: {
+    eq: `<path d="M20 73h56M25 57v17"/><path d="M47 62h13M53 62v11M53 73h8"/>
+         <path d="M34 51v12M32 51h4M32 63h4"/><path d="M34 57l14 4" stroke-dasharray="3 3"/>`,
+    body: `<circle cx="53" cy="39" r="4.2"/><path d="M55 44l-5 17"/><path d="M51 62l-17 2-6 4"/>
+           <path d="M54 46l-8 6 2 7"/><path d="M56 47l6 15"/>`
+  },
   barbellRow: {
     eq: `<path d="M21 61h37"/>
          <rect x="19.5" y="55.5" width="4.5" height="11" rx="1.2"/>
@@ -1672,7 +1679,7 @@ function fitArt(root) {
 </script>
 <script>
 /* ==========================================================================
-   IRON LOG — 动作库（126 个）
+   IRON LOG — 动作库（127 个）
    group: 主要肌群；second: 协同肌群；art: 对应配图 key
    step: 重量步长；bar: 杠铃杆重；bodyweight: 自重；cardio: 有氧 + met
    ========================================================================== */
@@ -1710,11 +1717,12 @@ const EXERCISES = [
   { id: 'cable-high-fly', name: '绳索高位夹胸', en: 'Cable Upper Chest Crossover', equip: '龙门架（高位）', group: '胸', second: ['肩'], art: 'cableFly', step: 2.5, tip: '滑轮调高，由上往下斜着夹，收在腹前' },
   { id: 'wide-pushup', name: '宽距俯卧撑', en: 'Wide Hand Push Up', equip: '徒手 / 瑜伽垫', group: '胸', second: ['三头'], art: 'pushUp', step: 0, bodyweight: true, tip: '手比肩宽一掌，胸口先下，别塌腰' },
 
-  /* ---------------------------- 背 20 ---------------------------- */
+  /* ---------------------------- 背 21 ---------------------------- */
   { id: 'lat-pulldown', name: '高位下拉', en: 'Lat Pulldown', equip: '高位下拉机', group: '背', second: ['二头'], art: 'latPulldown', step: 2.5, tip: '先沉肩再拉，把手拉向锁骨' },
   { id: 'close-pulldown', name: '窄距高位下拉', en: 'Close Grip Pulldown', equip: '高位下拉机 + 窄把', group: '背', second: ['二头'], art: 'latPulldown', step: 2.5, tip: '握距与肩同宽，拉到胸口下沿' },
   { id: 'seated-row', name: '坐姿划船', en: 'Seated Cable Row', equip: '坐姿划船机', group: '背', second: ['二头'], art: 'seatedRow', step: 2.5, tip: '躯干不要后仰，肘部贴身后拉' },
   { id: 'machine-row', name: '器械划船', en: 'Machine Row', equip: '坐姿划船机', group: '背', second: ['二头'], art: 'seatedRow', step: 2.5, tip: '胸口抵住挡板，靠背阔肌收缩' },
+  { id: 'one-arm-seated-row', name: '单臂坐姿划船', en: 'Cable Seated One Arm Row', equip: '坐姿划船机（单臂把手）', group: '背', second: ['二头', '核心'], art: 'oneArmSeatedRow', step: 2.5, tip: '单手拉到腰侧，躯干别跟着甩，回程放长慢放' },
   { id: 'barbell-row', name: '杠铃划船', en: 'Barbell Row', equip: '杠铃', group: '背', second: ['二头', '核心'], art: 'barbellRow', step: 2.5, bar: 20, tip: '俯身 45°，把杠铃拉向小腹' },
   { id: 'tbar-row', name: 'T 杠划船', en: 'T-Bar Row', equip: 'T 杠', group: '背', second: ['二头'], art: 'tbarRow', step: 2.5, bar: 20, tip: '胸口贴垫，肘部向后带' },
   { id: 'one-arm-row', name: '单臂哑铃划船', en: 'One Arm DB Row', equip: '哑铃 + 长凳', group: '背', second: ['二头'], art: 'oneArmRow', step: 2, tip: '一手撑凳，哑铃拉到髋侧' },
