@@ -1230,6 +1230,17 @@ const ART = {
     body: `<circle cx="50" cy="33" r="4.4"/><path d="M50 38v24"/><path d="M38 20l-2 14 8 8M62 20l2 14-8 8"/>
            <path d="M50 62l-4 18M50 62l4 18"/>`
   },
+  /* 辅助引体机：单杠 + 下方跪垫 + 侧边配重柱。
+     和普通引体向上（纯单杠、全身悬空）要在图上分开，否则一眼看不出是器械辅助 */
+  assistPullUp: {
+    eq: `<path d="M20 16h60"/><path d="M20 16v9M80 16v9"/>
+         <path d="M86 16v66"/><rect x="82" y="30" width="8" height="28" rx="1.5"/>
+         <path d="M86 58v8" stroke-dasharray="3 3"/>
+         <path d="M30 68h32"/><path d="M36 68v13M56 68v13"/>`,
+    body: `<circle cx="46" cy="37" r="4.2"/><path d="M46 42v18"/>
+           <path d="M36 20l-1 15 9 8M56 20l1 15-9 8"/>
+           <path d="M46 60l-4 8M46 60l4 8"/>`
+  },
   deadlift: {
     eq: `<path d="M28 73h42"/>
          <rect x="26.5" y="67" width="5" height="12" rx="1.2"/>
@@ -1661,7 +1672,7 @@ function fitArt(root) {
 </script>
 <script>
 /* ==========================================================================
-   IRON LOG — 动作库（124 个）
+   IRON LOG — 动作库（126 个）
    group: 主要肌群；second: 协同肌群；art: 对应配图 key
    step: 重量步长；bar: 杠铃杆重；bodyweight: 自重；cardio: 有氧 + met
    ========================================================================== */
@@ -1699,7 +1710,7 @@ const EXERCISES = [
   { id: 'cable-high-fly', name: '绳索高位夹胸', en: 'Cable Upper Chest Crossover', equip: '龙门架（高位）', group: '胸', second: ['肩'], art: 'cableFly', step: 2.5, tip: '滑轮调高，由上往下斜着夹，收在腹前' },
   { id: 'wide-pushup', name: '宽距俯卧撑', en: 'Wide Hand Push Up', equip: '徒手 / 瑜伽垫', group: '胸', second: ['三头'], art: 'pushUp', step: 0, bodyweight: true, tip: '手比肩宽一掌，胸口先下，别塌腰' },
 
-  /* ---------------------------- 背 18 ---------------------------- */
+  /* ---------------------------- 背 20 ---------------------------- */
   { id: 'lat-pulldown', name: '高位下拉', en: 'Lat Pulldown', equip: '高位下拉机', group: '背', second: ['二头'], art: 'latPulldown', step: 2.5, tip: '先沉肩再拉，把手拉向锁骨' },
   { id: 'close-pulldown', name: '窄距高位下拉', en: 'Close Grip Pulldown', equip: '高位下拉机 + 窄把', group: '背', second: ['二头'], art: 'latPulldown', step: 2.5, tip: '握距与肩同宽，拉到胸口下沿' },
   { id: 'seated-row', name: '坐姿划船', en: 'Seated Cable Row', equip: '坐姿划船机', group: '背', second: ['二头'], art: 'seatedRow', step: 2.5, tip: '躯干不要后仰，肘部贴身后拉' },
@@ -1709,6 +1720,8 @@ const EXERCISES = [
   { id: 'one-arm-row', name: '单臂哑铃划船', en: 'One Arm DB Row', equip: '哑铃 + 长凳', group: '背', second: ['二头'], art: 'oneArmRow', step: 2, tip: '一手撑凳，哑铃拉到髋侧' },
   { id: 'pull-up', name: '引体向上', en: 'Pull Up', equip: '单杠', group: '背', second: ['二头'], art: 'pullUp', step: 0, bodyweight: true, tip: '肩胛下沉启动，下巴过杠' },
   { id: 'chin-up', name: '反握引体向上', en: 'Chin Up', equip: '单杠', group: '背', second: ['二头'], art: 'pullUp', step: 0, bodyweight: true, tip: '掌心朝自己，二头参与更多' },
+  { id: 'assist-pullup', name: '辅助引体向上', en: 'Assisted Pull Up', equip: '辅助引体机', group: '背', second: ['二头'], art: 'assistPullUp', step: 2.5, tip: '跪在配重垫上减重，先沉肩再拉，下巴过杠' },
+  { id: 'assist-chinup', name: '辅助反握引体向上', en: 'Lever Assisted Chin Up', equip: '辅助引体机（反握）', group: '背', second: ['二头'], art: 'assistPullUp', step: 2.5, tip: '掌心朝自己，减重调到每组能干净做 6–8 次' },
   { id: 'deadlift', name: '硬拉', en: 'Deadlift', equip: '杠铃', group: '背', second: ['腿', '核心'], art: 'deadlift', step: 5, bar: 20, tip: '贴腿上拉，髋膝同时锁定' },
   { id: 'straight-arm-pulldown', name: '直臂下拉', en: 'Straight Arm Pulldown', equip: '龙门架 + 直杆', group: '背', second: [], art: 'straightArmPulldown', step: 2.5, tip: '手臂伸直划弧下压，练背阔肌下部' },
   { id: 'face-pull', name: '面拉', en: 'Face Pull', equip: '龙门架 + 绳索', group: '背', second: ['肩'], art: 'facePull', step: 2.5, tip: '拉向眉眼高度，外旋收尾' },
