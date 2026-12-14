@@ -408,8 +408,8 @@ input::placeholder { color: var(--ink-4); }
 
 .setcols {
   display: grid;
-  grid-template-columns: 16px 1fr 1fr 28px;
-  gap: 7px;
+  grid-template-columns: 16px 1fr 1fr 28px 22px;
+  gap: 6px;
   align-items: center;
   padding: 2px 0;
   font-size: 9.5px;
@@ -423,8 +423,8 @@ input::placeholder { color: var(--ink-4); }
 
 .setrow {
   display: grid;
-  grid-template-columns: 16px 1fr 1fr 28px;
-  gap: 7px;
+  grid-template-columns: 16px 1fr 1fr 28px 22px;
+  gap: 6px;
   align-items: center;
   height: 46px;
   border-top: 1px solid var(--line-2);
@@ -473,6 +473,18 @@ input::placeholder { color: var(--ink-4); }
 .setrow.done .field button { color: var(--ink-4); }
 .setrow.done .setcheck { background: var(--lime); border-color: var(--lime); color: #0A0C0A; }
 
+/* 单组删除：窄列，低对比，不与打勾圆钮抢视线 */
+.setdel {
+  width: 22px; height: 34px;
+  display: grid; place-items: center;
+  color: var(--ink-3);
+  border-radius: 8px;
+  transition: color .15s, background .15s, opacity .15s;
+}
+.setdel svg { width: 13px; height: 13px; stroke-width: 2.8; }
+.setdel:hover { color: #FF6B4A; background: rgba(255, 107, 74, .1); }
+.setdel[disabled] { opacity: 0; pointer-events: none; }
+
 .exfoot {
   display: flex;
   align-items: center;
@@ -490,6 +502,7 @@ input::placeholder { color: var(--ink-4); }
   transition: background .15s, color .15s;
 }
 .exfoot button:hover { background: var(--card-2); color: var(--ink); }
+.exfoot button.on { color: var(--lime); background: var(--lime-dim); }
 .exfoot button svg { width: 13px; height: 13px; }
 .exfoot .spacer { flex: 1; }
 .exfoot .doneflag { font-size: 11px; color: var(--lime); font-weight: 680; display: inline-flex; align-items: center; gap: 3px; }
@@ -849,6 +862,25 @@ input::placeholder { color: var(--ink-4); }
 .distrow .track { flex: 1; height: 6px; border-radius: 3px; background: #242A24; overflow: hidden; }
 .distrow .track i { display: block; height: 100%; border-radius: 3px; transition: width .5s var(--ease); }
 .distrow .v { width: 26px; text-align: right; color: var(--ink-3); font-size: 11px; flex: 0 0 auto; }
+
+/* -------------------------------------------------- 本周肌群分布：人体图示 */
+.bodymap { display: flex; align-items: center; gap: 14px; margin-top: 11px; }
+.bmfig { flex: 0 0 84px; width: 84px; }
+.bmfig svg { width: 100%; height: auto; display: block; overflow: visible; }
+.bmlegend { flex: 1; min-width: 0; }
+.bmlegend .distrow { margin-bottom: 8px; gap: 7px; }
+.bmlegend .distrow:last-child { margin-bottom: 0; }
+.bmlegend .distrow .n { width: 30px; font-size: 11px; }
+.bmlegend .distrow .v { width: 20px; font-size: 10.5px; }
+.bmlegend .distrow .track { height: 5px; background: #202620; }
+.bmempty { font-size: 11.5px; color: var(--ink-3); line-height: 1.6; }
+.bmfoot {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 11px; padding-top: 10px;
+  border-top: 1px solid var(--line-2);
+  font-size: 11px; color: var(--ink-3);
+}
+.bmfoot i { width: 7px; height: 7px; border-radius: 2px; flex: 0 0 auto; }
 
 /* ------------------------------------------------------------- 底部导航 */
 /* 悬浮跑道圆：与顶部卡片同宽（左右各让出 22px），中间圆钮直径大于胶囊高度，
@@ -1479,6 +1511,21 @@ const ART = {
     body: `<circle cx="48" cy="28" r="4.2"/><path d="M48 33v20"/><path d="M48 53l-14 6 2 6"/>
            <path d="M48 56l6 4"/>`
   },
+  /* 器械坐姿弯举（双手）：靠背 + 座垫 + 前斜臂垫，两条小臂一起向上卷，两手同握一根杆 */
+  machineCurl: {
+    eq: `<path d="M34 40v20"/><path d="M34 60h22"/><path d="M50 60v22M40 82h22"/>
+         <path d="M56 52 72 44"/><path d="M62 37h10"/>`,
+    body: `<circle cx="40" cy="26" r="4.2"/><path d="M40 31v25"/><path d="M40 56h16"/><path d="M56 56l3 18"/>
+           <path d="M40 36l20 14"/><path d="M60 50l6-12"/><path d="M58 48l6-11"/>`
+  },
+  /* 器械坐姿弯举（单手）：同一台机器，只一侧小臂向上卷，另一侧手臂垂在体前 */
+  machineCurlOne: {
+    eq: `<path d="M34 40v20"/><path d="M34 60h22"/><path d="M50 60v22M40 82h22"/>
+         <path d="M56 52 72 44"/><path d="M62 37h8"/>`,
+    body: `<circle cx="40" cy="26" r="4.2"/><path d="M40 31v25"/><path d="M40 56h16"/><path d="M56 56l3 18"/>
+           <path d="M40 36l20 14"/><path d="M60 50l6-12"/>
+           <path d="M41 37l5 12-1 11"/>`
+  },
 
   /* ============================ 核心 ============================ */
   crunch: {
@@ -1568,6 +1615,18 @@ const ART = {
          <path d="M40 58l18-14 8 12"/><path d="M58 44h8"/>`,
     body: `<circle cx="58" cy="24" r="4.2"/><path d="M57 29l-4 15"/><path d="M53 44l-9 6-2 9"/>
            <path d="M55 31l9 5"/>`
+  },
+  /* 坐式单车：左侧大座垫带靠背、坐姿直立，右侧飞轮与曲柄，车把伸手可及 */
+  seatedBike: {
+    eq: `<circle cx="70" cy="64" r="10"/><circle cx="70" cy="64" r="1.6"/>
+         <path d="M70 54v20M60 64h20"/>
+         <circle cx="52" cy="68" r="4"/><path d="M52 68l-4 8M56 68l4 8"/>
+         <path d="M52 68 70 64"/><path d="M40 56 52 68"/>
+         <path d="M30 56h20"/><path d="M30 56V42"/>
+         <path d="M70 64 67 45"/><path d="M56 45h12"/>
+         <path d="M26 82h54"/>`,
+    body: `<circle cx="38" cy="26" r="4.2"/><path d="M38 31v25"/><path d="M38 36l16 8"/>
+           <path d="M38 56l12 4 3 12"/>`
   },
   elliptical: {
     eq: `<path d="M26 78c0-14 8-24 20-24s20 10 20 24"/><path d="M68 42v22M64 42h8"/>
@@ -1679,7 +1738,7 @@ function fitArt(root) {
 </script>
 <script>
 /* ==========================================================================
-   IRON LOG — 动作库（127 个）
+   IRON LOG — 动作库（130 个）
    group: 主要肌群；second: 协同肌群；art: 对应配图 key
    step: 重量步长；bar: 杠铃杆重；bodyweight: 自重；cardio: 有氧 + met
    ========================================================================== */
@@ -1783,7 +1842,7 @@ const EXERCISES = [
   { id: 'cable-front-raise', name: '绳索前平举', en: 'Cable Front Raise', equip: '龙门架（低位）', group: '肩', second: [], art: 'frontRaise', step: 1.5, tip: '低位滑轮从体前抬起，全程张力不断' },
   { id: 'seated-rear-fly', name: '坐姿后束飞鸟', en: 'Cable Seated Rear Lateral Raise', equip: '龙门架 / 蝴蝶机', group: '肩', second: ['背'], art: 'reverseFly', step: 1, tip: '沉肩，小臂向两侧打开，别耸斜方肌' },
 
-  /* ---------------------------- 手臂 20 ---------------------------- */
+  /* ---------------------------- 手臂 22 ---------------------------- */
   { id: 'tricep-pushdown', name: '绳索下压', en: 'Triceps Pushdown', equip: '龙门架 + 绳索', group: '手臂', second: [], art: 'tricepPushdown', step: 2.5, tip: '大臂夹紧身体，只动小臂' },
   { id: 'overhead-ext', name: '绳索过顶臂屈伸', en: 'Overhead Extension', equip: '龙门架 + 绳索', group: '手臂', second: [], art: 'overheadExt', step: 2.5, tip: '练三头长头，肘尖朝前' },
   { id: 'db-overhead-ext', name: '哑铃颈后臂屈伸', en: 'DB Overhead Ext', equip: '哑铃', group: '手臂', second: [], art: 'overheadExt', step: 1, tip: '双手托住哑铃，肘部不外张' },
@@ -1794,6 +1853,8 @@ const EXERCISES = [
   { id: 'barbell-curl', name: '杠铃弯举', en: 'Barbell Curl', equip: '杠铃 / 曲杠', group: '手臂', second: [], art: 'barbellCurl', step: 2.5, bar: 10, tip: '肘部固定在体侧，别摆肘' },
   { id: 'hammer-curl', name: '锤式弯举', en: 'Hammer Curl', equip: '哑铃', group: '手臂', second: [], art: 'hammerCurl', step: 1, tip: '掌心相对，练肱肌与前臂' },
   { id: 'preacher-curl', name: '牧师凳弯举', en: 'Preacher Curl', equip: '牧师凳 + 曲杠', group: '手臂', second: [], art: 'preacherCurl', step: 2.5, tip: '大臂完全贴垫，慢放到底' },
+  { id: 'machine-curl', name: '器械坐姿弯举（双手）', en: 'Lever Bicep Curl', equip: '坐姿弯举机', group: '手臂', second: [], art: 'machineCurl', step: 2.5, tip: '大臂压在斜垫上不动，只把小臂卷起，下放到底拉满' },
+  { id: 'machine-curl-one', name: '器械坐姿弯举（单手）', en: 'Lever One Arm Bicep Curl', equip: '坐姿弯举机（单臂）', group: '手臂', second: [], art: 'machineCurlOne', step: 1.25, tip: '单手轮换做，躯干别歪，用弱侧定重量' },
   { id: 'concentration-curl', name: '集中弯举', en: 'Concentration Curl', equip: '哑铃 + 长凳', group: '手臂', second: [], art: 'concentrationCurl', step: 1, tip: '肘撑大腿内侧，顶峰用力挤' },
   { id: 'cable-curl', name: '绳索弯举', en: 'Cable Curl', equip: '龙门架 + 直杆', group: '手臂', second: [], art: 'cableCurl', step: 2.5, tip: '底部张力不断，节奏放慢' },
   { id: 'reverse-curl', name: '反握弯举', en: 'Reverse Curl', equip: '杠铃 / 曲杠', group: '手臂', second: [], art: 'barbellCurl', step: 2.5, bar: 10, tip: '掌心朝下，练前臂伸肌' },
@@ -1820,12 +1881,13 @@ const EXERCISES = [
   { id: 'bird-dog', name: '鸟狗式', en: 'Bird Dog', equip: '瑜伽垫', group: '核心', second: ['背'], art: 'birdDog', step: 0, bodyweight: true, tip: '对侧手脚伸直，骨盆不晃' },
   { id: 'machine-crunch', name: '器械坐姿卷腹', en: 'Machine Crunch', equip: '坐姿卷腹机', group: '核心', second: [], art: 'machineCrunch', step: 2.5, tip: '用腹肌把胸垫卷下去，别用手臂拉' },
 
-  /* ---------------------------- 有氧 16 ---------------------------- */
+  /* ---------------------------- 有氧 17 ---------------------------- */
   { id: 'treadmill-run', name: '跑步机跑步', en: 'Treadmill Run', equip: '跑步机', group: '有氧', second: ['腿'], art: 'treadmill', step: 0, cardio: true, met: 9.8, tip: '配速稳定，落地轻，别抓扶手' },
   { id: 'treadmill-walk', name: '跑步机快走', en: 'Treadmill Walk', equip: '跑步机', group: '有氧', second: ['腿'], art: 'walk', step: 0, cardio: true, met: 4.3, tip: '速度 5–6 km/h，摆臂自然' },
   { id: 'incline-walk', name: '慢走爬坡', en: 'Incline Walk', equip: '跑步机（坡度）', group: '有氧', second: ['腿'], art: 'inclineWalk', step: 0, cardio: true, met: 6.5, tip: '坡度 8–12%，不抓扶手，臀部发力' },
   { id: 'outdoor-run', name: '户外跑步', en: 'Outdoor Run', equip: '户外', group: '有氧', second: ['腿'], art: 'outdoorRun', step: 0, cardio: true, met: 9.8, tip: '前掌中掌落地，步频 170 以上' },
   { id: 'spin-bike', name: '动感单车', en: 'Spin Bike', equip: '动感单车', group: '有氧', second: ['腿'], art: 'bike', step: 0, cardio: true, met: 8.5, tip: '座高与髋齐，膝盖不超脚尖' },
+  { id: 'seated-bike', name: '坐式单车', en: 'Stationary Bike', equip: '坐式健身车', group: '有氧', second: ['腿'], art: 'seatedBike', step: 0, cardio: true, met: 6.8, tip: '靠背坐稳、上身直立，踏频 80–90，阻力别调太轻' },
   { id: 'air-bike', name: '风阻单车', en: 'Assault Bike', equip: '风阻单车', group: '有氧', second: ['腿', '手臂'], art: 'airBike', step: 0, cardio: true, met: 10, tip: '手脚同时发力，适合间歇冲刺' },
   { id: 'elliptical', name: '椭圆机', en: 'Elliptical', equip: '椭圆机', group: '有氧', second: ['腿'], art: 'elliptical', step: 0, cardio: true, met: 5.5, tip: '全脚掌贴踏板，膝不内扣' },
   { id: 'rower', name: '划船机', en: 'Rowing Machine', equip: '划船机', group: '有氧', second: ['背'], art: 'rower', step: 0, cardio: true, met: 7, tip: '腿—髋—臂的顺序发力' },
@@ -1836,7 +1898,8 @@ const EXERCISES = [
   { id: 'sled-push', name: '推雪橇', en: 'Sled Push', equip: '雪橇车', group: '有氧', second: ['腿', '核心'], art: 'sledPush', step: 0, cardio: true, met: 9, tip: '身体前倾压低，小步快推' },
   { id: 'box-jump', name: '跳箱', en: 'Box Jump', equip: '跳箱', group: '有氧', second: ['腿'], art: 'boxJump', step: 0, cardio: true, met: 8, tip: '落地软，箱高以能稳定站住为准' },
   { id: 'kettlebell-swing', name: '壶铃摆荡', en: 'Kettlebell Swing', equip: '壶铃', group: '有氧', second: ['背', '腿'], art: 'kettlebellSwing', step: 4, cardio: true, met: 9.8, tip: '髋部发力甩出，不是手臂抬' },
-  { id: 'burpee', name: '波比跳', en: 'Burpee', equip: '徒手', group: '有氧', second: ['腿', '胸'], art: 'burpee', step: 0, cardio: true, met: 12, tip: '下蹲撑地—收腿—起跳，一口气连贯完成' }
+  { id: 'burpee', name: '波比跳', en: 'Burpee', equip: '徒手', group: '有氧', second: ['腿', '胸'], art: 'burpee', step: 0, cardio: true, met: 12, tip: '下蹲撑地—收腿—起跳，一口气连贯完成' },
+
 ];
 
 const EX_MAP = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
@@ -2101,6 +2164,8 @@ const I = {
   more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg>',
+  checkall: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5l3.8 3.8L13 9"/><path d="M10.5 16.3l1.2 1.2L21 8"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg>',
   left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   right: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
@@ -2147,7 +2212,8 @@ const BASE_W = {
   'prone-y': 5, 'tricep-pushdown': 30, 'overhead-ext': 20, 'db-overhead-ext': 20,
   'skull-crusher': 25, 'close-grip-bench': 50, 'db-kickback': 6, 'db-curl': 12,
   'barbell-curl': 25, 'hammer-curl': 12, 'preacher-curl': 20, 'concentration-curl': 12,
-  'cable-curl': 20, 'reverse-curl': 20, 'wrist-curl': 10, 'cable-crunch': 30
+  'cable-curl': 20, 'reverse-curl': 20, 'wrist-curl': 10, 'cable-crunch': 30,
+  'machine-curl': 25, 'machine-curl-one': 12.5
 };
 
 /* ------------------------------------------------------------------ 工具 */
@@ -2565,7 +2631,7 @@ function renderCard(it, idx) {
 
   const head2 = `
     <div class="setcols">
-      <span>组</span><span>重量 kg</span><span>次数</span><span></span>
+      <span>组</span><span>重量 kg</span><span>次数</span><span></span><span></span>
     </div>`;
 
   const rows = it.sets.map((s, i) => `
@@ -2582,11 +2648,13 @@ function renderCard(it, idx) {
         <button data-act="r+" data-idx="${idx}" data-i="${i}">+</button>
       </div>
       <button class="setcheck" data-act="toggle" data-idx="${idx}" data-i="${i}" aria-label="完成">${I.check}</button>
+      <button class="setdel" data-act="delset" data-idx="${idx}" data-i="${i}" aria-label="删除第 ${i + 1} 组"${it.sets.length <= 1 ? ' disabled' : ''}>${I.trash}</button>
     </div>`).join('');
 
   const foot = `
     <div class="exfoot">
       <button data-act="addset" data-idx="${idx}">${I.plus} 加一组</button>
+      <button data-act="toggleall" data-idx="${idx}" class="${doneAll ? 'on' : ''}">${doneAll ? I.undo : I.checkall} ${doneAll ? '取消打勾' : '全部打勾'}</button>
       <div class="spacer"></div>
       ${doneAll ? `<span class="doneflag">${I.check} ${st.sets} 组 · ${fmtNum(st.vol)} kg</span>` : ''}
     </div>`;
@@ -2779,6 +2847,50 @@ function renderCopySheet() {
     </div>`;
 }
 
+/* --------------------------------------------- 本周肌群分布：人体部位图示 */
+/* 底图是一具中性色人体轮廓（正面站姿）；哪个部位本周练过，就用这个部位的颜色盖上去，
+   透明度 = 30% + 62% × (该部位组数 / 最大部位组数)，练得越多颜色越实。
+   躯干与四肢共用同一套坐标，保证彩色块严丝合缝盖在身体上。 */
+const BM_BASE = `<g fill="#2C342C" stroke="#414C41" stroke-width="1.1" stroke-linejoin="round">
+    <circle cx="50" cy="15.5" r="9.5"/>
+    <path d="M45 23.5h10v7H45z"/>
+    <path d="M50 29C40 29 32 33 31 42L29 60C28 68 32 72 36 76L37 84H63L64 76C68 72 72 68 71 60L69 42C68 33 60 29 50 29Z"/>
+  </g>
+  <g fill="none" stroke="#2C342C" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="10"><path d="M32 38 23 64 21 88"/><path d="M68 38 77 64 79 88"/></g>
+    <g stroke-width="15"><path d="M41 80 39 116"/><path d="M59 80 61 116"/></g>
+    <g stroke-width="11"><path d="M39 118 38 154"/><path d="M61 118 62 154"/></g>
+    <g stroke-width="6"><path d="M34 157h8"/><path d="M58 157h8"/></g>
+  </g>`;
+
+const BM_PARTS = {
+  肩: `<circle cx="31.5" cy="35" r="6.8"/><circle cx="68.5" cy="35" r="6.8"/>`,
+  胸: `<rect x="37" y="33" width="11.8" height="15.5" rx="5.4"/>
+       <rect x="51.2" y="33" width="11.8" height="15.5" rx="5.4"/>`,
+  背: `<path d="M37 41 33 70l8.5 2.5V43.5Z"/>
+       <path d="M63 41 67 70l-8.5 2.5V43.5Z"/>`,
+  核心: `<rect x="42" y="51.5" width="16" height="25" rx="7.5"/>`,
+  手臂: `<g fill="none" stroke-width="10"><path d="M32 38 23 64"/><path d="M68 38 77 64"/></g>
+         <g fill="none" stroke-width="8"><path d="M23 64 21 88"/><path d="M77 64 79 88"/></g>`,
+  腿: `<g fill="none" stroke-width="15"><path d="M41 80 39 116"/><path d="M59 80 61 116"/></g>
+       <g fill="none" stroke-width="11"><path d="M39 118 38 154"/><path d="M61 118 62 154"/></g>`
+};
+
+function bmLevel(dist, m) {
+  const max = Math.max(1, ...MUSCLES.map(x => dist[x] || 0));
+  return 0.3 + 0.62 * ((dist[m] || 0) / max);
+}
+
+function bodyMapSvg(dist) {
+  let on = '';
+  ['腿', '手臂', '背', '胸', '核心', '肩'].forEach(m => {
+    const n = dist[m] || 0;
+    if (!n) return;
+    on += `<g fill="${MUSCLE_META[m].hue}" stroke="${MUSCLE_META[m].hue}" opacity="${bmLevel(dist, m).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${BM_PARTS[m]}</g>`;
+  });
+  return `<svg viewBox="0 0 100 170" fill="none" aria-hidden="true">${BM_BASE}${on}</svg>`;
+}
+
 function renderStatsSheet() {
   const days = [];
   for (let i = 6; i >= 0; i--) {
@@ -2809,13 +2921,17 @@ function renderStatsSheet() {
       dist[ex.group] = (dist[ex.group] || 0) + n;
     });
   });
-  const distMax = Math.max(1, ...Object.values(dist));
-  const distRows = MUSCLES.filter(m => dist[m]).sort((a, b) => dist[b] - dist[a]).map(m => `
+  const distMax = Math.max(1, ...MUSCLES.map(m => dist[m] || 0));
+  const muscleRows = MUSCLES.filter(m => m !== '有氧' && dist[m])
+    .sort((a, b) => dist[b] - dist[a]).map(m => `
     <div class="distrow">
       <span class="n">${m}</span>
-      <span class="track"><i style="width:${(dist[m] / distMax) * 100}%;background:${MUSCLE_META[m].hue}"></i></span>
+      <span class="track"><i style="width:${Math.max(6, (dist[m] / distMax) * 100)}%;background:${MUSCLE_META[m].hue};opacity:${bmLevel(dist, m).toFixed(2)}"></i></span>
       <span class="v">${dist[m]}</span>
-    </div>`).join('') || `<div style="font-size:12px;color:var(--ink-3);padding:6px 0">本周还没有完成任何组</div>`;
+    </div>`).join('');
+
+  const cardioFoot = weekMin > 0 ? `
+    <div class="bmfoot"><i style="background:${MUSCLE_META['有氧'].hue}"></i>本周有氧 ${weekMin} 分钟</div>` : '';
 
   return `
     <div class="sheet-hd">
@@ -2834,8 +2950,12 @@ function renderStatsSheet() {
       </div>
 
       <div class="panel">
-        <div class="ph"><b>本周肌群分布</b><span>按完成组数</span></div>
-        ${distRows}
+        <div class="ph"><b>本周肌群分布</b><span>颜色越深 · 练得越多</span></div>
+        <div class="bodymap">
+          <div class="bmfig">${bodyMapSvg(dist)}</div>
+          <div class="bmlegend">${muscleRows || `<div class="bmempty">本周还没有完成任何组<br>打勾之后，对应部位会亮起来</div>`}</div>
+        </div>
+        ${cardioFoot}
       </div>
       <div style="height:6px"></div>
     </div>`;
@@ -3156,6 +3276,24 @@ const ACTIONS = {
     const log = dayLog(S.date, false); const it = log?.items[+d.idx]; if (!it) return;
     const s = it.sets[+d.i]; if (!s) return;
     mutate(() => { s.done = !s.done; });
+  },
+
+  /* 一张卡片一次打勾全部训练组；已全部完成时再点一次即全部取消 */
+  toggleall(el, d) {
+    const log = dayLog(S.date, false); const it = log?.items[+d.idx]; if (!it) return;
+    if (!it.sets.length) return;
+    const all = it.sets.every(s => s.done);
+    mutate(() => { it.sets.forEach(s => { s.done = !all; }); });
+    toast(all ? '已取消全部打勾' : `已打勾 ${it.sets.length} 组`);
+  },
+
+  /* 删掉卡片里的某一组，至少保留一组 */
+  delset(el, d) {
+    const log = dayLog(S.date, false); const it = log?.items[+d.idx]; if (!it) return;
+    if (it.sets.length <= 1) { toast('至少保留一组'); return; }
+    const n = +d.i + 1;
+    mutate(() => { it.sets.splice(+d.i, 1); });
+    toast(`已删除第 ${n} 组`);
   },
 
   'w+'(el, d) { stepWeight(d, 1); },
