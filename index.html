@@ -393,6 +393,28 @@ input::placeholder { color: var(--ink-4); }
 .kebab:hover { background: var(--card-2); color: var(--ink); }
 .kebab svg { width: 15px; height: 15px; }
 
+/* --------------------------------------------------------- 卡片拖动排序 */
+.exops { display: flex; align-items: center; gap: 1px; flex: 0 0 auto; }
+.grip {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: var(--ink-3);
+  cursor: grab;
+  touch-action: none;          /* 从握把起手时不触发页面滚动，pointer 事件才不会被 cancel */
+  -webkit-user-select: none; user-select: none;
+}
+.grip:active { color: var(--ink); cursor: grabbing; }
+.grip svg { width: 17px; height: 17px; }
+/* 拖动中：.excard 的入场动画 rise 是 fill-mode both，会盖掉 inline transform，必须整块关掉 */
+.view.boardrag .excard, .view.settle .excard { animation: none; }
+.excard.dragging {
+  position: relative; z-index: 5;
+  transition: none;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(201, 242, 79, .32);
+}
+.excard.dshifting { position: relative; transition: transform .2s var(--ease); }
+
 .lastime {
   display: flex; align-items: center; gap: 6px;
   font-size: 11.5px;
@@ -2352,6 +2374,7 @@ const I = {
   grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.2" width="7.2" height="7.2" rx="2"/><rect x="13.6" y="3.2" width="7.2" height="7.2" rx="2"/><rect x="3.2" y="13.6" width="7.2" height="7.2" rx="2"/><rect x="13.6" y="13.6" width="7.2" height="7.2" rx="2"/></svg>',
   chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6.5 21v-8M12 21V4M17.5 21v-5"/></svg>',
   more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',
+  grip: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.65"/><circle cx="15" cy="6" r="1.65"/><circle cx="9" cy="12" r="1.65"/><circle cx="15" cy="12" r="1.65"/><circle cx="9" cy="18" r="1.65"/><circle cx="15" cy="18" r="1.65"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg>',
   checkall: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5l3.8 3.8L13 9"/><path d="M10.5 16.3l1.2 1.2L21 8"/></svg>',
@@ -2791,7 +2814,10 @@ function renderCard(it, idx) {
         <div class="sub">${ex.equip}</div>
         <div class="tags">${tags}</div>
       </div>
-      <button class="kebab" data-act="cardmenu" data-idx="${idx}" aria-label="操作">${I.more}</button>
+      <div class="exops">
+        <button class="grip" data-grip="${idx}" aria-label="按住拖动调整顺序" title="按住拖动调整顺序">${I.grip}</button>
+        <button class="kebab" data-act="cardmenu" data-idx="${idx}" aria-label="操作">${I.more}</button>
+      </div>
     </div>`;
 
   let lastLine = '';
@@ -3266,7 +3292,7 @@ function render() {
   else if (S.view === 'cal') view.innerHTML = renderCal();
   else view.innerHTML = renderLib();
 
-  if (S.view !== lastView) { view.scrollTop = 0; lastView = S.view; }
+  if (S.view !== lastView) { view.scrollTop = 0; lastView = S.view; view.classList.remove('settle'); }
 
   const addbar = document.getElementById('addbar');
   if (S.view === 'today') {
@@ -3559,6 +3585,103 @@ function stepReps(d, dir) {
   const s = it.sets[+d.i]; if (!s) return;
   mutate(() => { s.r = Math.max(0, s.r + dir); });
 }
+
+/* ------------------------------------------------------ 卡片拖动排序（上下）
+   原生 dragstart 在手机浏览器里不生效，这里在握把上自己走 pointer 事件：
+   · 按下握把头（.grip）→ 卡片抬起跟手上下移动，其它卡片按落点整卡让位；
+   · 松手才真正改 log.items 的顺序，顺序没变就只复位不写盘；
+   · 握把 touch-action:none，从握把起手不会把页面一起卷走。
+   用 data-grip 里的原始条目下标排序，删到一半/有未知 id 的脏数据也不会错位。 */
+const DRAG = { on: false, idx: -1, target: -1, cards: [], rects: [], gap: 11, y0: 0, pid: null, moved: false, card: null };
+
+function dragBegin(handle, e) {
+  const view = document.getElementById('view');
+  const cards = Array.from(view.children).filter(c => c.classList && c.classList.contains('excard'));
+  const card = handle.closest('.excard');
+  const idx = cards.indexOf(card);
+  if (idx < 0 || cards.length < 2) return false;
+
+  const rects = cards.map(c => { const r = c.getBoundingClientRect(); return { top: r.top, h: r.height }; });
+  const sum = rects.reduce((a, r) => a + r.h, 0);
+  const span = rects[rects.length - 1].top + rects[rects.length - 1].h - rects[0].top;
+  const gap = Math.max(0, (span - sum) / (rects.length - 1));
+
+  Object.assign(DRAG, { on: true, idx, target: idx, cards, rects, gap, y0: e.clientY, pid: e.pointerId, moved: false, card });
+  view.classList.add('boardrag');
+  card.classList.add('dragging');
+  cards.forEach(c => { if (c !== card) c.classList.add('dshifting'); });
+  try { handle.setPointerCapture(e.pointerId); } catch (_) { }
+  return true;
+}
+
+function dragMove(e) {
+  if (!DRAG.on || e.pointerId !== DRAG.pid) return;
+  const dy = e.clientY - DRAG.y0;
+  if (!DRAG.moved && Math.abs(dy) < 4) return;
+  DRAG.moved = true;
+
+  const r0 = DRAG.rects[DRAG.idx];
+  DRAG.card.style.transform = `translate3d(0, ${dy}px, 0) scale(1.012)`;
+
+  /* 拖着的卡片中心过了谁的半腰，就插到那个位置之后 */
+  const centre = r0.top + r0.h / 2 + dy;
+  let target = 0;
+  for (let i = 0; i < DRAG.rects.length; i++) {
+    if (i === DRAG.idx) continue;
+    const r = DRAG.rects[i];
+    if (centre > r.top + r.h / 2) target++;
+  }
+  DRAG.target = target;
+
+  const step = r0.h + DRAG.gap;
+  DRAG.cards.forEach((c, i) => {
+    if (i === DRAG.idx) return;
+    let ty = 0;
+    if (DRAG.idx < target && i > DRAG.idx && i <= target) ty = -step;
+    else if (target < DRAG.idx && i >= target && i < DRAG.idx) ty = step;
+    c.style.transform = ty ? `translate3d(0, ${ty}px, 0)` : '';
+  });
+}
+
+function dragFinish(commit) {
+  if (!DRAG.on) return;
+  const { cards, idx, target, moved, card } = DRAG;
+  DRAG.on = false;
+  const view = document.getElementById('view');
+  const log = dayLog(S.date, false);
+
+  const reorder = commit && moved && target !== idx && log && log.items.length > 1;
+  if (!reorder) {
+    cards.forEach(c => { c.classList.remove('dragging', 'dshifting'); c.style.transform = ''; });
+    view.classList.add('settle');
+    render();
+    return;
+  }
+
+  /* DOM 顺序 → 原条目下标；落地前先按「位置数组」换位，再把没渲染成卡片的脏条目补回末尾 */
+  const all = log.items;
+  const order = cards.map(c => +c.querySelector('.grip').dataset.grip);
+  const rest = all.map((_, i) => i).filter(i => !order.includes(i));
+  const mv = order.splice(idx, 1)[0];
+  order.splice(target, 0, mv);
+  log.items = order.concat(rest).map(i => all[i]);
+
+  view.classList.add('settle');
+  save(); render();
+  const nm = EX_MAP[all[mv] && all[mv].id]?.name || '动作';
+  toast(`「${nm}」已移到第 ${target + 1} 个`);
+}
+
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const h = e.target.closest && e.target.closest('.grip');
+  if (!h) return;
+  if (dragBegin(h, e)) e.preventDefault();
+});
+document.addEventListener('pointermove', e => dragMove(e));
+document.addEventListener('pointerup', e => { if (DRAG.on && e.pointerId === DRAG.pid) dragFinish(true); });
+document.addEventListener('pointercancel', e => { if (DRAG.on && e.pointerId === DRAG.pid) dragFinish(false); });
+window.addEventListener('blur', () => { if (DRAG.on) dragFinish(false); });
 
 /* ------------------------------------------------------------------ 事件 */
 document.addEventListener('click', e => {
